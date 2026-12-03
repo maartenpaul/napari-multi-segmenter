@@ -12,6 +12,8 @@ python = "3.11.*"
 [pypi-dependencies]
 appose = ">=0.12,<0.13"
 cellpose = ">=4.2,<5"
+# for the cpdino models (DINOv3 backbone); not on PyPI, pinned to a commit
+dinov3 = { git = "https://github.com/facebookresearch/dinov3", rev = "6876159" }
 
 # ---- AMD Radeon 780M (gfx1103): `pixi install -e therock` ----
 # AMD's TheRock nightly wheels, built natively for this GPU. The whole tested nightly

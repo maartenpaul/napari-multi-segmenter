@@ -65,3 +65,12 @@ def test_installed_lists_only_models_with_an_environment(tmp_path, monkeypatch):
 def test_installed_is_empty_without_environments(tmp_path, monkeypatch):
     monkeypatch.setattr(models, "ENVS", tmp_path / "missing")
     assert models.installed() == []
+
+
+def test_cellpose4_offers_its_built_in_models_and_records_the_choice():
+    from napari_multi_segmenter.models import PARAMS, defaults
+
+    assert PARAMS["cellpose4"]["variant"] == ["cpsam_v2", "cpsam", "cpdino", "cpdino-vitb"]
+    assert describe("cellpose4", defaults("cellpose4")).startswith("cellpose4:cpsam_v2 ")
+    chosen = {**defaults("cellpose4"), "variant": "cpdino"}
+    assert describe("cellpose4", chosen).startswith("cellpose4:cpdino ")

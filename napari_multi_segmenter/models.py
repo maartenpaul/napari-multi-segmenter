@@ -20,6 +20,8 @@ ENVS = Path(os.environ.get("SEGMENTER_ENVS", Path(__file__).parents[1] / "envs")
 # masks that overlap more than this (IoU) in neighbouring planes become one object.
 PARAMS = {
     "cellpose4": {
+        # Cellpose 4.2's built-in models; the first is its default
+        "variant": ["cpsam_v2", "cpsam", "cpdino", "cpdino-vitb"],
         "own_model": "file",
         "diameter": (0.0, 0.0, 500.0),
         "flow_threshold": (0.4, 0.0, 3.0),
@@ -99,13 +101,13 @@ LOAD = {
 import torch
 from cellpose import models
 cache = {}
-def get(own_model):
-    if own_model not in cache:
-        chosen = {"pretrained_model": own_model} if own_model else {}
-        cache[own_model] = models.CellposeModel(gpu=torch.cuda.is_available(), **chosen)
-    return cache[own_model]
+def get(variant, own_model):
+    key = own_model or variant
+    if key not in cache:
+        cache[key] = models.CellposeModel(gpu=torch.cuda.is_available(), pretrained_model=key)
+    return cache[key]
 task.export(get=get)
-task.outputs["device"] = str(get("").device)
+task.outputs["device"] = str(get("cpsam_v2", "").device)
 """,
     "cellpose3": """
 import torch
@@ -148,7 +150,7 @@ RUN = {
     "cellpose4": """
 pixels = image.ndarray()
 volume = {"z_axis": 0, "stitch_threshold": stitch_threshold} if pixels.ndim == 3 else {}
-masks = get(own_model).eval(
+masks = get(variant, own_model).eval(
     pixels, diameter=diameter or None,
     flow_threshold=flow_threshold, cellprob_threshold=cellprob_threshold, **volume,
 )[0]

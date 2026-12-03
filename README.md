@@ -38,6 +38,11 @@ In the **Segment with model** dock (Model, *Run model*; the rest under *Settings
 - **Image**: any image layer, with any number of axes.
 - **Model**: only models whose environment is installed are listed. Its parameters are under *Settings*. **own model**: a Cellpose model file or a StarDist
   model folder you trained yourself; it replaces the pretrained model.
+- **variant** (under *Settings*): the built-in model. Cellpose 4: `cpsam_v2` (its
+  default), `cpsam`, `cpdino` or `cpdino-vitb` (the DINO models need the `dinov3`
+  package, included in the cellpose4 environment); Cellpose 3: `cyto3` or `nuclei`;
+  StarDist: `2D_versatile_fluo` or `2D_paper_dsb2018`. The choice is recorded with the
+  proposal (`cellpose4:cpdino diameter=...`).
 - **Planes**: the plane on screen, all planes one by one (each plane its own objects),
   or a 3D volume (Cellpose only: planes are stitched into 3D objects by overlap,
   `stitch_threshold`).
